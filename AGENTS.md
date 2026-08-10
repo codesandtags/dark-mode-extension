@@ -247,6 +247,50 @@ The mode tiles sit in a narrow four-column grid. After changing any `mode*`
 string, check that no label overflows — every current locale fits, including
 `Desligado` and `Выкл.`.
 
+### Testing translations
+
+Two levels, and they catch different things.
+
+**1. Strings and layout — fast, no browser changes.**
+
+```bash
+npm run build && npm run preview:popup
+```
+
+Serves the built popup at `http://localhost:5174/popup.html` with the extension
+APIs stubbed and a dropdown bar for locale, mode and native-dark state. Use this
+while iterating on copy and for spotting text that overflows the mode tiles.
+
+It does **not** exercise Chrome's own locale resolution.
+
+**2. Real locale resolution — the actual test.**
+
+`browser.i18n` follows the *browser UI language*, not the page language or any
+Accept-Language header. On macOS Chrome takes that from the OS, so `--lang` is
+ignored; set it per-application instead:
+
+```bash
+defaults write com.google.Chrome AppleLanguages '("es")'   # or com.brave.Browser
+```
+
+Relaunch the browser, then undo with:
+
+```bash
+defaults delete com.google.Chrome AppleLanguages
+```
+
+On Windows and Linux, `--lang=es` on the command line works.
+
+This level is the only way to catch:
+
+- **Region fallback.** A `pt-PT` user falls back to `pt_BR`? No — Chrome falls
+  back `pt_PT` → `pt` → `default_locale`, and we ship neither `pt` nor `pt_PT`,
+  so they get English. Adding a plain `pt` would cover both.
+- **`default_locale` being wrong or missing**, which makes the extension fail to
+  load outright.
+- **`__MSG_extDescription__` substitution**, visible on the card in
+  `chrome://extensions`.
+
 ## Conventions
 
 - **WXT auto-imports** `defineContentScript`, `defineBackground`, `browser` and
