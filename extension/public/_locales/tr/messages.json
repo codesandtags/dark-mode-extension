@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - Karanlık Mod & Gece Modu"
+  },
   "extDescription": {
     "message": "Koyu modu olmayan siteler için koyu mod. Koyu, sepya ve gri tonlama; parlaklık ve sıcaklık ayarlarıyla."
   },

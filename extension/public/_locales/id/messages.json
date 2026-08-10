@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - Mode Gelap & Tema Gelap"
+  },
   "extDescription": {
     "message": "Mode gelap untuk situs yang belum punya. Gelap, sepia, dan skala abu-abu, dengan kontrol kecerahan dan kehangatan."
   },

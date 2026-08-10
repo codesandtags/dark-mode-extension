@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - Modo Escuro e Tema Escuro"
+  },
   "extDescription": {
     "message": "Modo escuro para sites que não têm um. Escuro, sépia e tons de cinza, com controles de brilho e calidez."
   },

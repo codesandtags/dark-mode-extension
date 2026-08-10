@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - Tryb Ciemny i Tryb Nocny"
+  },
   "extDescription": {
     "message": "Tryb ciemny dla stron, które go nie mają. Ciemny, sepia i odcienie szarości, z regulacją jasności i ciepła."
   },
