@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - 다크 모드 및 야간 모드"
+  },
   "extDescription": {
     "message": "다크 모드가 없는 사이트를 어둡게. 다크, 세피아, 흑백 모드와 밝기·따뜻함 조절을 제공합니다."
   },

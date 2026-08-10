@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - Mode Sombre & Thème Sombre"
+  },
   "extDescription": {
     "message": "Mode sombre pour les sites qui n'en ont pas. Sombre, sépia et niveaux de gris, avec luminosité et chaleur."
   },

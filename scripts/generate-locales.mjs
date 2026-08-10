@@ -6,6 +6,8 @@ const OUT =
 
 /** Translator-facing notes, emitted only into the English base file. */
 const notes = {
+  extName:
+    "Chrome Web Store item name. Keep 'Dark Mode Enabler' as the prefix so existing users still recognise it, then a short natural phrase using the words people actually search for in this language. HARD LIMIT 75 characters; stay under 50 or the store truncates it in search results. Do not chain keywords — that reads as stuffing and risks removal.",
   extDescription:
     "Chrome Web Store summary shown under the item name. HARD LIMIT 132 characters in every locale.",
   modeOff:
@@ -25,6 +27,7 @@ const notes = {
 
 const locales = {
   en: {
+    extName: "Dark Mode Enabler - Dark Theme & Night Mode",
     extDescription:
       "Dark mode for websites that don't have one. Dark, sepia and grayscale, with brightness and warmth controls for night reading.",
     sectionDisplayMode: "Display mode",
@@ -57,6 +60,7 @@ const locales = {
   },
 
   es: {
+    extName: "Dark Mode Enabler - Modo Oscuro y Tema Oscuro",
     extDescription:
       "Modo oscuro para sitios que no lo tienen. Oscuro, sepia y escala de grises, con controles de brillo y calidez.",
     sectionDisplayMode: "Modo de visualización",
@@ -89,6 +93,7 @@ const locales = {
   },
 
   pt_BR: {
+    extName: "Dark Mode Enabler - Modo Escuro e Tema Escuro",
     extDescription:
       "Modo escuro para sites que não têm um. Escuro, sépia e tons de cinza, com controles de brilho e calidez.",
     sectionDisplayMode: "Modo de exibição",
@@ -122,6 +127,7 @@ const locales = {
   },
 
   ru: {
+    extName: "Dark Mode Enabler - Тёмная тема и ночной режим",
     extDescription:
       "Тёмная тема для сайтов, у которых её нет. Тёмный, сепия и оттенки серого, с настройкой яркости и теплоты.",
     sectionDisplayMode: "Режим отображения",
@@ -154,6 +160,7 @@ const locales = {
   },
 
   de: {
+    extName: "Dark Mode Enabler - Dunkelmodus & Nachtmodus",
     extDescription:
       "Dunkelmodus für Websites ohne eigenen. Dunkel, Sepia und Graustufen, mit Helligkeits- und Wärmereglern.",
     sectionDisplayMode: "Anzeigemodus",
@@ -187,6 +194,7 @@ const locales = {
   },
 
   fr: {
+    extName: "Dark Mode Enabler - Mode Sombre & Thème Sombre",
     extDescription:
       "Mode sombre pour les sites qui n'en ont pas. Sombre, sépia et niveaux de gris, avec luminosité et chaleur.",
     sectionDisplayMode: "Mode d'affichage",
@@ -219,6 +227,7 @@ const locales = {
   },
 
   it: {
+    extName: "Dark Mode Enabler - Modalità Scura e Tema Scuro",
     extDescription:
       "Modalità scura per i siti che non ce l'hanno. Scuro, seppia e scala di grigi, con luminosità e calore.",
     sectionDisplayMode: "Modalità di visualizzazione",
@@ -251,6 +260,7 @@ const locales = {
   },
 
   ja: {
+    extName: "Dark Mode Enabler - ダークモード・夜間モード",
     extDescription:
       "ダークモードのないサイトを暗くします。ダーク・セピア・グレースケール、明るさと暖かさの調整付き。",
     sectionDisplayMode: "表示モード",
@@ -283,6 +293,7 @@ const locales = {
   },
 
   ko: {
+    extName: "Dark Mode Enabler - 다크 모드 및 야간 모드",
     extDescription:
       "다크 모드가 없는 사이트를 어둡게. 다크, 세피아, 흑백 모드와 밝기·따뜻함 조절을 제공합니다.",
     sectionDisplayMode: "표시 모드",
@@ -315,6 +326,7 @@ const locales = {
   },
 
   zh_CN: {
+    extName: "Dark Mode Enabler - 深色模式与夜间模式",
     extDescription:
       "为没有深色模式的网站提供深色模式。深色、棕褐色和灰度，并可调节亮度与暖色。",
     sectionDisplayMode: "显示模式",
@@ -346,6 +358,7 @@ const locales = {
   },
 
   tr: {
+    extName: "Dark Mode Enabler - Karanlık Mod & Gece Modu",
     extDescription:
       "Koyu modu olmayan siteler için koyu mod. Koyu, sepya ve gri tonlama; parlaklık ve sıcaklık ayarlarıyla.",
     sectionDisplayMode: "Görünüm modu",
@@ -378,6 +391,7 @@ const locales = {
   },
 
   pl: {
+    extName: "Dark Mode Enabler - Tryb Ciemny i Tryb Nocny",
     extDescription:
       "Tryb ciemny dla stron, które go nie mają. Ciemny, sepia i odcienie szarości, z regulacją jasności i ciepła.",
     sectionDisplayMode: "Tryb wyświetlania",
@@ -410,6 +424,7 @@ const locales = {
   },
 
   id: {
+    extName: "Dark Mode Enabler - Mode Gelap & Tema Gelap",
     extDescription:
       "Mode gelap untuk situs yang belum punya. Gelap, sepia, dan skala abu-abu, dengan kontrol kecerahan dan kehangatan.",
     sectionDisplayMode: "Mode tampilan",
@@ -461,6 +476,18 @@ for (const [locale, strings] of Object.entries(locales)) {
     failures += 1;
   }
 
+  // 75 is the manifest hard limit; past ~50 the store truncates in search.
+  if (strings.extName.length > 75) {
+    console.error(
+      `✖ ${locale}: extName is ${strings.extName.length} chars (limit 75)`
+    );
+    failures += 1;
+  } else if (strings.extName.length > 50) {
+    console.warn(
+      `⚠ ${locale}: extName is ${strings.extName.length} chars — may truncate in search results`
+    );
+  }
+
   const payload = {};
   for (const key of base) {
     payload[key] = { message: strings[key] };
@@ -473,7 +500,7 @@ for (const [locale, strings] of Object.entries(locales)) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "messages.json"), JSON.stringify(payload, null, 2) + "\n");
   console.log(
-    `${locale.padEnd(6)} ${String(base.length).padStart(2)} strings   summary ${String(strings.extDescription.length).padStart(3)}/132`
+    `${locale.padEnd(6)} ${String(base.length).padStart(2)} strings   name ${String(strings.extName.length).padStart(2)}/50   summary ${String(strings.extDescription.length).padStart(3)}/132`
   );
 }
 

@@ -1,4 +1,7 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - 深色模式与夜间模式"
+  },
   "extDescription": {
     "message": "为没有深色模式的网站提供深色模式。深色、棕褐色和灰度，并可调节亮度与暖色。"
   },

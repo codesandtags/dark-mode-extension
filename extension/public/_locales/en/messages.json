@@ -1,4 +1,8 @@
 {
+  "extName": {
+    "message": "Dark Mode Enabler - Dark Theme & Night Mode",
+    "description": "Chrome Web Store item name. Keep 'Dark Mode Enabler' as the prefix so existing users still recognise it, then a short natural phrase using the words people actually search for in this language. HARD LIMIT 75 characters; stay under 50 or the store truncates it in search results. Do not chain keywords — that reads as stuffing and risks removal."
+  },
   "extDescription": {
     "message": "Dark mode for websites that don't have one. Dark, sepia and grayscale, with brightness and warmth controls for night reading.",
     "description": "Chrome Web Store summary shown under the item name. HARD LIMIT 132 characters in every locale."

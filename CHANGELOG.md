@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2026-08-10
+
+### Changed
+
+- **The store name now carries the words people search for**, and is localised: `Dark Mode Enabler - Dark Theme & Night Mode` in English, `Dark Mode Enabler - Modo Oscuro y Tema Oscuro` in Spanish, and so on.
+
+  The Chrome Web Store weights the item name heavily and searches each locale separately, so an English-only name could never match someone typing *modo oscuro* or *тёмная тема*. Searching "dark mode" in the store returns five competitors before this extension appears at all.
+
+  `Dark Mode Enabler` stays as the prefix everywhere so existing users still recognise it, followed by a single natural phrase — not a chain of keywords, which store policy treats as grounds for removal.
+
+  The name lives in `manifest.name`, which is why it cannot be edited in the Developer Dashboard; that field is read-only because it is derived from the uploaded package.
+
+### Fixed
+
+- The popup no longer resizes after it opens. It rendered the Appearance section expanded and then collapsed it once the mode came back as Off, several storage round-trips later.
+
 ## [2.0.1] - 2026-08-03
 
 ### Added

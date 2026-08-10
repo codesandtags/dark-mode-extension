@@ -40,7 +40,23 @@ export default defineConfig({
   },
 
   manifest: ({ browser }) => ({
-    name: "Dark Mode Enabler",
+    /**
+     * The store item name comes from here, not from the Developer Dashboard —
+     * the dashboard field is read-only because it is derived from the uploaded
+     * package. Renaming means shipping a new version.
+     *
+     * Localised, because Chrome Web Store search is per-locale and the name is
+     * weighted heavily: a Spanish user searching "modo oscuro" was never going
+     * to match an English-only name. "Dark Mode Enabler" stays as the prefix in
+     * every locale so existing users still recognise it, followed by one short
+     * natural phrase in that language.
+     *
+     * One phrase, not a chain of keywords. Store policy treats keyword stuffing
+     * in the name as grounds for removal, and every competitor that ranks does
+     * exactly this — "Dark Mode - Night Eye", "Dark Theme - Dark mode for
+     * Chrome".
+     */
+    name: "__MSG_extName__",
     /**
      * Localised. The store shows the summary for the visitor's own locale and
      * indexes it for search there, so this is what makes the listing findable
