@@ -68,7 +68,13 @@
         </div>
       </section>
 
-      <section class="section" id="appearanceSection">
+      <!--
+        Starts hidden on purpose. Modes are per-site opt-in, so most sites are
+        Off and collapsed is the common final state — rendering expanded and
+        then hiding this made the popup visibly shrink every time it opened.
+        main.ts reveals it once the mode is known.
+      -->
+      <section class="section" id="appearanceSection" hidden>
         <div class="section__head">
           <h2 class="section__label" data-i18n="sectionAppearance">Appearance</h2>
           <button type="button" class="reset" id="resetAppearance" data-i18n="actionReset" hidden>

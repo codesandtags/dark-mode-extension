@@ -290,11 +290,16 @@ function resolveThemeableHostname(tab: { url?: string } | undefined) {
 }
 
 async function loadSavedMode(hostname: string): Promise<Mode> {
-  const key = siteKey(hostname);
-  const stored = await browser.storage.local.get(key);
-  const saved = stored[key];
+  try {
+    const key = siteKey(hostname);
+    const stored = await browser.storage.local.get(key);
+    const saved = stored[key];
 
-  return isKnownMode(saved) ? saved : MODES.DISABLED;
+    return isKnownMode(saved) ? saved : MODES.DISABLED;
+  } catch (error) {
+    console.error("[dark-mode-enabler] could not read saved mode:", error);
+    return MODES.DISABLED;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -318,43 +323,64 @@ el("resetAppearance").addEventListener("click", () => {
   queueAppearanceWrite();
 });
 
+/**
+ * Resolves every piece of state before touching layout.
+ *
+ * This used to run four storage/tabs round-trips in series and repaint after
+ * each one, with the Appearance section rendered expanded from the start. The
+ * popup opened at full height and then visibly collapsed once the mode came
+ * back as Off. Now the section starts hidden in the markup, the reads are
+ * batched into two parallel rounds, and the DOM is written once at the end.
+ */
 async function initialise() {
   localiseDocument();
   buildSliders();
   el("versionNumber").textContent = `v${browser.runtime.getManifest().version}`;
 
-  try {
-    const stored = await browser.storage.local.get(APPEARANCE_KEY);
-    appearance = normaliseAppearance(stored[APPEARANCE_KEY]);
-  } catch (error) {
-    console.error("[dark-mode-enabler] could not read appearance:", error);
+  const [appearanceResult, tabResult] = await Promise.allSettled([
+    browser.storage.local.get(APPEARANCE_KEY),
+    browser.tabs.query({ active: true, currentWindow: true }),
+  ]);
+
+  if (appearanceResult.status === "fulfilled") {
+    appearance = normaliseAppearance(appearanceResult.value[APPEARANCE_KEY]);
+  } else {
+    console.error(
+      "[dark-mode-enabler] could not read appearance:",
+      appearanceResult.reason
+    );
   }
 
-  renderAppearance();
-
-  try {
-    const [tab] = await browser.tabs.query({
-      active: true,
-      currentWindow: true,
-    });
-
-    activeHostname = resolveThemeableHostname(tab);
-
-    if (!activeHostname) {
-      setModeControlsEnabled(false);
-      renderAppearanceVisibility();
-      showNotice(t("noticeUnsupported"));
-      return;
-    }
-
-    el("siteName").textContent = activeHostname;
-    await loadNativeDark(tab?.id);
-    selectMode(await loadSavedMode(activeHostname));
-  } catch (error) {
-    console.error("[dark-mode-enabler] could not read the active tab:", error);
+  if (tabResult.status === "rejected") {
+    console.error(
+      "[dark-mode-enabler] could not read the active tab:",
+      tabResult.reason
+    );
+    renderAppearance();
     setModeControlsEnabled(false);
     showNotice(t("noticeTabError"));
+    return;
   }
+
+  const [tab] = tabResult.value;
+  activeHostname = resolveThemeableHostname(tab);
+
+  if (!activeHostname) {
+    renderAppearance();
+    setModeControlsEnabled(false);
+    showNotice(t("noticeUnsupported"));
+    return;
+  }
+
+  // Both reads are independent; neither rejects, they log and fall back.
+  const [, savedMode] = await Promise.all([
+    loadNativeDark(tab?.id),
+    loadSavedMode(activeHostname),
+  ]);
+
+  el("siteName").textContent = activeHostname;
+  renderAppearance();
+  selectMode(savedMode);
 }
 
 void initialise();
