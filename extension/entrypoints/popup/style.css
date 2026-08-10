@@ -106,16 +106,19 @@ body {
   white-space: nowrap;
 }
 
+/**
+ * The line is reserved even while empty. The hostname is only known after an
+ * async tabs.query, and collapsing the line until then made the popup grow by
+ * its own height a moment after opening.
+ */
 .header__site {
+  min-height: 16px;
   color: var(--text-muted);
   font-size: 11.5px;
+  line-height: 16px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.header__site:empty {
-  display: none;
 }
 
 /* --------------------------------------------------------------------------
