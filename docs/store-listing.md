@@ -20,8 +20,15 @@ dashboard. Doing only the first gets you a translated popup that nobody in that
 language can find.
 
 In the dashboard: **Store listing → language dropdown (top of the page) → add a
-language → fill in Description**. The Summary is taken from
-`manifest.description` and is already localised by the shipped `_locales`.
+language → fill in Description**. Title and Summary come from the package
+(`extName` / `extDescription`) and are already localised, so the dashboard shows
+them read-only as "from package" — Description is the only field to fill.
+
+**Translated descriptions ready to paste: [store-descriptions.md](store-descriptions.md).**
+
+Screenshots and the video are per-locale assets too, but reusing the same image
+files across locales is normal. Localised captions are polish, not a
+requirement.
 
 Chrome Web Store search is per-locale, so a listing that exists only in English
 appears only in English searches. This is the single highest-leverage lever on
