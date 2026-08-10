@@ -19,7 +19,8 @@
     "site:dev": "vite",
     "site:build": "vite build",
     "site:deploy": "gh-pages -d dist",
-    "locales": "node scripts/generate-locales.mjs"
+    "locales": "node scripts/generate-locales.mjs",
+    "preview:popup": "node scripts/preview-popup.mjs"
   },
   "licenses": [
     {
